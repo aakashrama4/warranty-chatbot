@@ -1,0 +1,59 @@
+---
+title: Warranty AI - Request/Response Flow
+---
+sequenceDiagram
+    participant User as 👤 User
+    participant Frontend as 🌐 Frontend
+    participant Flask as ⚙️ Flask Server
+    participant Cache as 💾 Query Cache
+    participant Analytics as 📊 Analytics
+    participant Chart as 📈 Chart Gen
+    participant LLM as 🤖 Groq LLM
+    participant Response as 📤 Response
+
+    User->>Frontend: Enter Question<br/>"Which parts fail most?"
+    
+    Frontend->>Flask: POST /ask<br/>{ query: "..." }
+    
+    Flask->>Flask: Parse JSON<br/>Validate input
+    
+    Flask->>Cache: Check cached<br/>response
+    
+    alt Cache Hit ✅
+        Cache-->>Flask: Return cached<br/>{answer, chart}
+        Flask-->>Frontend: Instant response
+        Frontend-->>User: Display answer<br/>& chart
+    else Cache Miss
+        Flask->>Analytics: Route query<br/>Detect keywords
+        
+        Analytics->>Analytics: Match pattern<br/>"parts" keyword
+        
+        Analytics->>Analytics: Execute analysis<br/>groupby(part_desc)<br/>sort descending
+        
+        Analytics-->>Chart: Pass DataFrame
+        
+        Chart->>Chart: Create Plotly<br/>bar chart
+        Chart->>Chart: JSON serialize<br/>with styling
+        Chart-->>Analytics: Plotly JSON object
+        
+        Analytics-->>Flask: { data, chart_config }
+        
+        Flask->>LLM: Build prompt<br/>Include sample data<br/>Ask for insights
+        
+        LLM->>LLM: Process with<br/>Qwen 27B model
+        LLM->>LLM: Temp: 0.2<br/>Max tokens: 1024
+        
+        LLM-->>Flask: Markdown response<br/>Business insights
+        
+        Flask->>Cache: Store result<br/>with cache key
+        Flask->>Cache: Check size<br/>Evict if > 20 items
+        
+        Flask-->>Response: Package response
+        Response-->>Frontend: JSON<br/>{answer, chart}
+        
+        Frontend->>Frontend: Parse markdown
+        Frontend->>Frontend: Render Plotly chart
+        Frontend-->>User: Display formatted<br/>answer + interactive chart
+    end
+    
+    User->>User: Analyze insights<br/>Review visualization

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warranty Analytics Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand-block">
+                <div class="brand-mark">W</div>
+                <div>
+                    <p class="eyebrow">Warranty Intelligence</p>
+                    <h1>Warranty AI</h1>
+                </div>
+            </div>
+
+            <button id="newChatBtn" class="new-chat-btn" type="button">+ New chat</button>
+
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <span class="stat-label">Claims</span>
+                    <strong>Live data</strong>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Focus</span>
+                    <strong>Parts + Dealers</strong>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Insights</span>
+                    <strong>Actionable</strong>
+                </div>
+            </div>
+
+            <div class="sample-questions">
+                <p class="section-label">Quick prompts</p>
+                <button class="prompt-btn" onclick="setQuestion(this)">Which parts fail most?</button>
+                <button class="prompt-btn" onclick="setQuestion(this)">Show top dealers by warranty cost</button>
+                <button class="prompt-btn" onclick="setQuestion(this)">Which failure category is highest?</button>
+                <button class="prompt-btn" onclick="setQuestion(this)">Compare warranty types</button>
+            </div>
+
+            <div class="history-panel">
+                <div class="history-header">
+                    <p class="section-label">Recent sessions</p>
+                    <button id="clearHistoryBtn" class="mini-btn" type="button">Clear</button>
+                </div>
+                <div id="historyList" class="history-list"></div>
+            </div>
+        </aside>
+
+        <main class="chat-section">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow muted">Operations dashboard</p>
+                    <h2>Claims analysis</h2>
+                </div>
+            </header>
+
+            <div id="chatBox" class="chat-box" aria-live="polite">
+                <div class="welcome-card">
+                    <div class="welcome-icon">✦</div>
+                    <div>
+                        <h3>Welcome back</h3>
+                        <p>Ask anything about warranty trends, dealer performance, or failing part categories.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-shell">
+                <div class="input-container">
+                    <input type="text" id="userInput" placeholder="Ask a warranty question..." aria-label="Warranty question">
+                    <button id="sendButton" type="button">Send</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

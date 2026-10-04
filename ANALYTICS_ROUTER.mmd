@@ -1,0 +1,55 @@
+---
+title: Warranty AI - Analytics Query Router
+---
+flowchart TD
+    START["🎤 User Question"] -->|Input text| PARSE["Extract Keywords<br/>Lowercase & analyze"]
+    
+    PARSE --> CHECK_MONTH{Contains<br/>month/monthly<br/>trend?}
+    
+    CHECK_MONTH -->|YES| MONTHLY["📈 MONTHLY TRENDS<br/>─────────────────<br/>Chart Type: Line Chart<br/>SQL: groupby Month<br/>Count claims<br/>Sort chronologically<br/>─────────────────<br/>Output: Trend visualization<br/>Insight: Peak seasons"]
+    
+    CHECK_MONTH -->|NO| CHECK_PARTS{Contains<br/>parts/replaced<br/>failure?}
+    
+    CHECK_PARTS -->|YES| PARTS["🔧 PARTS FAILURE<br/>─────────────────<br/>Chart Type: Bar Chart<br/>SQL: groupby part<br/>Sum quantities<br/>Top 10 by volume<br/>─────────────────<br/>Output: Failed parts ranking<br/>Insight: High-impact failures"]
+    
+    CHECK_PARTS -->|NO| CHECK_DEALER{Contains<br/>dealer?}
+    
+    CHECK_DEALER -->|YES| DEALER["🏢 DEALER PERFORMANCE<br/>─────────────────<br/>Chart Type: Bar Chart<br/>SQL: groupby dealer<br/>Sum approval costs<br/>Top 10 by cost<br/>─────────────────<br/>Output: Dealer cost ranking<br/>Insight: High-cost dealers"]
+    
+    CHECK_DEALER -->|NO| DEFAULT["❓ DEFAULT ANALYSIS<br/>─────────────────<br/>Chart Type: Auto<br/>SQL: Full dataset<br/>Count claims<br/>Show all records<br/>─────────────────<br/>Output: Dataset overview<br/>Insight: General trends"]
+    
+    MONTHLY --> ROUTE_SUCCESS["✅ Routing Complete<br/>DataFrame ready"]
+    PARTS --> ROUTE_SUCCESS
+    DEALER --> ROUTE_SUCCESS
+    DEFAULT --> ROUTE_SUCCESS
+    
+    ROUTE_SUCCESS --> CHART_GEN["🎨 Chart Generator<br/>├─ Create Plotly figure<br/>├─ Apply styling<br/>├─ JSON serialize<br/>└─ Return chart object"]
+    
+    CHART_GEN --> LLM_PROMPT["🤖 LLM Processing<br/>├─ Build context prompt<br/>├─ Include sample data<br/>├─ Set instructions<br/>└─ Send to Groq"]
+    
+    LLM_PROMPT --> GROQ_API["Groq API Call<br/>Model: Qwen 27B<br/>Temperature: 0.2<br/>Max tokens: 1024"]
+    
+    GROQ_API --> LLM_SUCCESS{LLM<br/>Success?}
+    
+    LLM_SUCCESS -->|YES| RESPONSE["✅ SUCCESS RESPONSE<br/>────────────────────<br/>{<br/>  answer: 'Markdown text',<br/>  chart: {plotly object}<br/>}"]
+    
+    LLM_SUCCESS -->|NO| FALLBACK["⚠️ FALLBACK RESPONSE<br/>────────────────────<br/>{<br/>  answer: 'Markdown template',<br/>  chart: {plotly object}<br/>}"]
+    
+    RESPONSE --> CACHE["💾 Store in Cache<br/>Key: query.lower()<br/>Value: {answer, chart}<br/>Max: 20 items<br/>Eviction: LRU"]
+    
+    FALLBACK --> CACHE
+    
+    CACHE --> RETURN["📤 Return to Frontend<br/>Display answer<br/>Render chart<br/>Update history"]
+    
+    style START fill:#3b82f6
+    style MONTHLY fill:#10b981
+    style PARTS fill:#f59e0b
+    style DEALER fill:#8b5cf6
+    style DEFAULT fill:#6b7280
+    style ROUTE_SUCCESS fill:#06b6d4
+    style CHART_GEN fill:#ec4899
+    style LLM_PROMPT fill:#ef4444
+    style RESPONSE fill:#22c55e
+    style FALLBACK fill:#f97316
+    style CACHE fill:#a855f7
+    style RETURN fill:#3b82f6

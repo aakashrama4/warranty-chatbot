@@ -1,0 +1,21 @@
+Claim No,chassis number,model,lob,complaint date,dealer code,dealer name,oc approved,quantity,part number,part description,manufacturing plant,job code,job card number,warranty claim type,mileage at failure,service type,claim status,region,failure category
+CLM1001,MH12AB1234,Prima HCV,HCV,2025-01-15,D001,Pune Trucks,18500,1,PRT1001,Clutch Plate,Pune Plant,JC101,JOB10001,Normal Warranty,45000,Paid Service,Approved,West,Transmission
+CLM1002,MH14CD5678,Ultra CV,LCV,2025-01-18,D002,Mumbai Auto,7200,2,PRT2005,Brake Pad,Jamshedpur Plant,JC205,JOB10002,Extended Warranty,32000,Free Service,Approved,West,Braking System
+CLM1003,KA01EF4321,Signa Truck,HCV,2025-02-02,D003,Bangalore Motors,25000,1,PRT3010,Gearbox Assembly,Lucknow Plant,JC310,JOB10003,Normal Warranty,67000,Paid Service,Approved,South,Transmission
+CLM1004,TN22GH8765,Intra V50,SCV,2025-02-05,D004,Chennai Vehicles,4800,4,PRT4501,Oil Filter,Pantnagar Plant,JC401,JOB10004,Retrofitment,15000,Free Service,Approved,South,Engine
+CLM1005,GJ05JK9988,Yodha Pickup,Pickup,2025-02-08,D005,Ahmedabad Trucks,9800,1,PRT5100,Turbo Charger,Pune Plant,JC510,JOB10005,Normal Warranty,51000,Paid Service,Rejected,West,Engine
+CLM1006,DL08LM2233,Prima HCV,HCV,2025-02-12,D006,Delhi Commercials,15400,2,PRT6200,Leaf Spring,Jamshedpur Plant,JC620,JOB10006,Extended Warranty,74000,Paid Service,Approved,North,Suspension
+CLM1007,MH20NO7788,Ultra CV,LCV,2025-02-15,D001,Pune Trucks,3500,3,PRT7300,Air Filter,Lucknow Plant,JC730,JOB10007,Normal Warranty,22000,Free Service,Approved,West,Engine
+CLM1008,WB11PQ3344,Signa Truck,HCV,2025-03-01,D007,Kolkata Mobility,27500,1,PRT8400,Differential Assembly,Pune Plant,JC840,JOB10008,Normal Warranty,81000,Paid Service,Approved,East,Axle
+CLM1009,AP09RS5566,Intra V50,SCV,2025-03-04,D008,Hyderabad Wheels,6200,2,PRT9100,Fuel Pump,Pantnagar Plant,JC910,JOB10009,Extended Warranty,27000,Free Service,Approved,South,Fuel System
+CLM1010,MH12TU9988,Yodha Pickup,Pickup,2025-03-10,D001,Pune Trucks,11800,1,PRT1020,Starter Motor,Pune Plant,JC102,JOB10010,Normal Warranty,39000,Paid Service,Approved,West,Electrical
+CLM1011,UP32WX1111,Prima HCV,HCV,2025-03-15,D009,Lucknow Auto Hub,22500,1,PRT1111,Transmission Shaft,Lucknow Plant,JC111,JOB10011,Retrofitment,69000,Paid Service,Approved,North,Transmission
+CLM1012,RJ14YZ2222,Ultra CV,LCV,2025-03-18,D010,Jaipur Trucks,J900,5,PRT1222,Brake Drum,Jamshedpur Plant,JC122,JOB10012,Normal Warranty,44000,Free Service,Approved,North,Braking System
+CLM1013,KA05AA3333,Signa Truck,HCV,2025-04-02,D003,Bangalore Motors,31000,1,PRT1333,Engine Assembly,Pune Plant,JC133,JOB10013,Extended Warranty,93000,Paid Service,Approved,South,Engine
+CLM1014,TN18BB4444,Intra V50,SCV,2025-04-07,D004,Chennai Vehicles,2700,6,PRT1444,Coolant Hose,Pantnagar Plant,JC144,JOB10014,Normal Warranty,18000,Free Service,Approved,South,Cooling System
+CLM1015,GJ01CC5555,Yodha Pickup,Pickup,2025-04-12,D005,Ahmedabad Trucks,8700,2,PRT1555,Alternator,Lucknow Plant,JC155,JOB10015,Retrofitment,47000,Paid Service,Rejected,West,Electrical
+CLM1016,PB10DD6666,Prima HCV,HCV,2025-04-18,D011,Chandigarh Commercials,14500,1,PRT1666,Shock Absorber,Jamshedpur Plant,JC166,JOB10016,Normal Warranty,56000,Paid Service,Approved,North,Suspension
+CLM1017,OR22EE7777,Ultra CV,LCV,2025-04-21,D012,Bhubaneswar Auto,5100,3,PRT1777,Fuel Injector,Pune Plant,JC177,JOB10017,Extended Warranty,29000,Free Service,Approved,East,Fuel System
+CLM1018,CG08FF8888,Signa Truck,HCV,2025-04-28,D013,Raipur Motors,29500,1,PRT1888,Axle Housing,Lucknow Plant,JC188,JOB10018,Normal Warranty,86000,Paid Service,Approved,Central,Axle
+CLM1019,MH14GG9999,Intra V50,SCV,2025-05-03,D002,Mumbai Auto,4300,4,PRT1999,Oil Seal,Pantnagar Plant,JC199,JOB10019,Normal Warranty,12000,Free Service,Approved,West,Engine
+CLM1020,DL09HH0000,Yodha Pickup,Pickup,2025-05-06,D006,Delhi Commercials,13200,1,PRT2000,Steering Pump,Jamshedpur Plant,JC200,JOB10020,Extended Warranty,61000,Paid Service,Approved,North,Steering

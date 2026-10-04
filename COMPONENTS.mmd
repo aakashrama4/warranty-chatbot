@@ -1,0 +1,58 @@
+---
+title: Warranty AI - Component Dependencies
+---
+graph LR
+    subgraph Frontend["Frontend (HTML/CSS/JS)"]
+        UI["index.html<br/>script.js<br/>style.css"]
+    end
+    
+    subgraph Main["Main Application"]
+        APP["app.py<br/>Flask Entry Point<br/>Routes: / /ask"]
+    end
+    
+    subgraph BackendModules["Backend Modules"]
+        PREPROCESS["preprocessing.py<br/>├─ load_data<br/>├─ parse dates<br/>└─ derive columns"]
+        ANALYTICS["analytics_engine.py<br/>├─ Monthly analysis<br/>├─ Parts analysis<br/>├─ Dealer analysis<br/>└─ Query routing"]
+        QUERY["query_engine.py<br/>├─ Prompt building<br/>├─ LLM orchestration<br/>└─ Response formatting"]
+        CHART["chart_engine.py<br/>├─ Plotly generation<br/>├─ JSON serialization<br/>└─ Styling"]
+        LLM["llm_engine.py<br/>├─ Groq API client<br/>├─ Error handling<br/>└─ Fallback logic"]
+        PROMPTS["prompts.py<br/>Prompt templates"]
+    end
+    
+    subgraph Data["Data Layer"]
+        CSV["warranty_data.csv<br/>Raw warranty claims"]
+        CACHE["Query Cache<br/>OrderedDict<br/>LRU eviction"]
+    end
+    
+    subgraph External["External Services"]
+        GROQ["Groq API<br/>Qwen 27B<br/>LLM Model"]
+    end
+    
+    subgraph Testing["Testing"]
+        TESTS["test_app.py<br/>├─ Home page test<br/>├─ JSON validation<br/>└─ Chart serialization"]
+    end
+    
+    UI -->|HTTP Request| APP
+    APP -->|Load data| PREPROCESS
+    PREPROCESS -->|Read| CSV
+    PREPROCESS -->|Return DataFrame| ANALYTICS
+    APP -->|Check| CACHE
+    APP -->|Route query| ANALYTICS
+    ANALYTICS -->|Analyze data| APP
+    APP -->|Format prompt| QUERY
+    QUERY -->|Get templates| PROMPTS
+    APP -->|Generate chart| CHART
+    CHART -->|Serialize| APP
+    APP -->|Process text| LLM
+    LLM -->|API Call| GROQ
+    APP -->|Store result| CACHE
+    APP -->|HTTP Response| UI
+    TESTS -->|Test endpoints| APP
+    TESTS -->|Validate output| CHART
+    
+    style Main fill:#7c3aed
+    style Frontend fill:#06b6d4
+    style BackendModules fill:#10b981
+    style Data fill:#f59e0b
+    style External fill:#ef4444
+    style Testing fill:#8b5cf6

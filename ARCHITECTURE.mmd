@@ -1,0 +1,79 @@
+---
+title: Warranty AI - System Architecture
+---
+graph TB
+    subgraph Frontend["🎨 Frontend Layer"]
+        HTML["HTML/CSS/JavaScript"]
+        UI["Chat Interface"]
+        Charts["Chart Display"]
+        HTML --> UI
+        HTML --> Charts
+    end
+
+    subgraph Backend["⚙️ Backend Layer - Flask"]
+        Flask["Flask App<br/>Port 5050"]
+        Cache["Query Cache<br/>OrderedDict<br/>Max: 20 items"]
+        Validator["Input Validator<br/>JSON Parser"]
+        
+        Flask --> Validator
+        Flask --> Cache
+    end
+
+    subgraph Analytics["📊 Analytics Engine"]
+        QueryRouter["Query Router<br/>Keyword Detection"]
+        MonthlyEngine["Monthly Analysis<br/>Line Chart"]
+        PartsEngine["Parts Analysis<br/>Bar Chart"]
+        DealerEngine["Dealer Analysis<br/>Bar Chart"]
+        DefaultEngine["Default Analysis<br/>Full Dataset"]
+        
+        QueryRouter --> MonthlyEngine
+        QueryRouter --> PartsEngine
+        QueryRouter --> DealerEngine
+        QueryRouter --> DefaultEngine
+    end
+
+    subgraph Processing["🔄 Processing Layer"]
+        Preprocessing["Preprocessing<br/>CSV Load<br/>Date Parsing"]
+        ChartGen["Chart Generator<br/>Plotly<br/>JSON Serialization"]
+        DataFrame["Pandas DataFrame<br/>In-Memory"]
+        
+        Preprocessing --> DataFrame
+        DataFrame --> Analytics
+        Analytics --> ChartGen
+    end
+
+    subgraph AI["🤖 AI Integration"]
+        LLMEngine["LLM Query Engine<br/>Prompt Builder"]
+        Groq["Groq API<br/>Model: Qwen 27B<br/>Temp: 0.2"]
+        Fallback["Fallback Response<br/>Markdown Template"]
+        
+        LLMEngine --> Groq
+        LLMEngine -.->|API Error| Fallback
+    end
+
+    subgraph Data["💾 Data Layer"]
+        CSV["warranty_data.csv<br/>Warranty Claims"]
+        Charts_Output["Generated Charts<br/>HTML Output"]
+    end
+
+    Frontend -->|JSON Query| Backend
+    Backend -->|Check Cache| Cache
+    Cache -->|Cache Miss| Backend
+    Backend --> Validator
+    Validator --> Analytics
+    Preprocessing --> Processing
+    Processing --> ChartGen
+    ChartGen --> AI
+    AI --> Groq
+    Groq -->|Response| Backend
+    Fallback -->|Fallback| Backend
+    Backend -->|JSON Response| Frontend
+    CSV --> Preprocessing
+    ChartGen --> Charts_Output
+    
+    style Frontend fill:#e1f5ff
+    style Backend fill:#f3e5f5
+    style Analytics fill:#e8f5e9
+    style Processing fill:#fce4ec
+    style AI fill:#fff3e0
+    style Data fill:#f1f8e9
